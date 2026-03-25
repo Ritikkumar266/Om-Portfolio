@@ -6,11 +6,21 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 
+interface Project {
+  title: string;
+  desc: string;
+  tags: string[];
+  image: string;
+  github: string;
+  demo: string;
+  highlights?: string[];
+}
+
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: "Flappy Bird – 2D Game Development Project",
       desc: "Developed a fully functional Flappy Bird game using Java, showcasing core concepts of object-oriented programming and game physics. Implemented smooth gameplay mechanics including gravity simulation, collision detection, and dynamic obstacle generation.",
@@ -80,17 +90,6 @@ export default function Projects() {
               <div className="p-6">
                 <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
                 <p className="text-gray-400 mb-4 text-sm">{project.desc}</p>
-                
-                {project.highlights && (
-                  <div className="mb-4 space-y-2">
-                    {project.highlights.map((highlight, i) => (
-                      <div key={i} className="flex gap-2 text-xs text-gray-300">
-                        <span className="text-blue-400 mt-0.5">•</span>
-                        <span>{highlight}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
                 
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag, i) => (
